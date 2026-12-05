@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giftpool: a shared gift fund for someone you love</title>
+<meta name="description" content="Create a shared gift fund, share one link, and let friends pledge together until the gift is fully funded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="snow" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="./" id="brandLink">
+    <span class="brand-mark" aria-hidden="true">&#127873;</span>
+    <span class="brand-name">Giftpool</span>
+  </a>
+  <p class="tagline">One gift. Everyone chips in.</p>
+</header>
+
+<main class="wrap">
+
+  <section id="landingView" class="card">
+    <h1>Pool together for the perfect gift</h1>
+    <p class="intro">
+      Giftpool lets you start a shared gift fund for a person and an occasion.
+      Share one link, friends pledge what they can, and the progress bar fills
+      up together. When the goal is reached, the pool celebrates and closes.
+      No accounts, no fuss, just a gift that everyone helped give.
+    </p>
+
+    <form id="createForm" novalidate>
+      <h2>Start a gift pool</h2>
+      <label>
+        Who is the gift for?
+        <input type="text" id="recipientInput" maxlength="60" placeholder="e.g. Maya" required>
+      </label>
+      <label>
+        What gift are you pooling for?
+        <input type="text" id="giftInput" maxlength="60" placeholder="e.g. A weekend pottery class" required>
+      </label>
+      <label>
+        Goal amount (USD)
+        <input type="number" id="goalInput" min="1" max="10000" step="1" placeholder="e.g. 150" required>
+      </label>
+      <label>
+        Your name (the organizer)
+        <input type="text" id="organizerInput" maxlength="40" placeholder="e.g. Jordan" required>
+      </label>
+      <button type="submit" class="btn primary" id="createBtn">Create the pool</button>
+      <p class="form-error" id="createError" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section id="poolView" class="card" hidden>
+    <p class="eyebrow" id="poolEyebrow">A gift pool organized by <span id="organizerName"></span></p>
+    <h1 id="poolTitle">A gift for <span id="recipientName"></span></h1>
+    <p class="gift-line">Pooling for: <strong id="giftName"></strong></p>
+
+    <div id="fundedBanner" class="funded-banner" hidden>
+      <div class="funded-emoji" aria-hidden="true">&#127881;</div>
+      <h2>Fully funded!</h2>
+      <p>Thanks to everyone who chipped in, this gift is happening. Time to celebrate.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-stats">
+        <span><strong id="totalText">$0</strong> pledged</span>
+        <span id="percentText">0%</span>
+        <span><strong id="remainingText">$0</strong> to go of <span id="goalText">$0</span></span>
+      </div>
+    </div>
+
+    <div class="share-row">
+      <input type="text" id="shareLink" readonly aria-label="Share link">
+      <button type="button" class="btn secondary" id="copyBtn">Copy share link</button>
+      <span class="copied-note" id="copiedNote" hidden>Copied!</span>
+    </div>
+
+    <form id="pledgeForm" novalidate>
+      <h2>Add your pledge</h2>
+      <label>
+        Your name
+        <input type="text" id="pledgeName" maxlength="40" placeholder="e.g. Sam" required>
+      </label>
+      <label>
+        Amount (USD)
+        <input type="number" id="pledgeAmount" min="1" step="1" placeholder="e.g. 25" required>
+      </label>
+      <label>
+        A short note (optional)
+        <input type="text" id="pledgeNote" maxlength="120" placeholder="e.g. Happy birthday, you deserve it">
+      </label>
+      <button type="submit" class="btn primary" id="pledgeBtn">Pledge</button>
+      <p class="form-error" id="pledgeError" role="alert" hidden></p>
+    </form>
+
+    <h2 class="pledges-heading">Pledges so far</h2>
+    <p class="empty-note" id="noPledges">No pledges yet. Be the first to chip in.</p>
+    <ul class="pledge-list" id="pledgeList"></ul>
+
+    <p class="back-row"><a href="./" id="newPoolLink">Start a new pool</a></p>
+  </section>
+
+  <section id="statusView" class="card" hidden>
+    <p class="status-text" id="statusText">Loading...</p>
+    <p class="back-row" id="statusBack" hidden><a href="./">Back to create a pool</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Giftpool. Made for group gifting, powered by Netlify Server and Netlify Blobs.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
